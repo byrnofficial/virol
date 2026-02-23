@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Sparkles, TrendingUp, Users, Zap, Play, Youtube, Instagram, ArrowUpRight, Flame, Target, Rocket } from 'lucide-react'
+import { Sparkles, TrendingUp, Users, Zap, Play, Youtube, Instagram, ArrowUpRight, Flame, Target, Rocket, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { AnimatedBackground } from '@/components/ui/AnimatedBackground'
 import { GlowButton } from '@/components/ui/GlowButton'
@@ -17,7 +17,6 @@ function XIcon({ className }: { className?: string }) {
   )
 }
 
-// Animated counter component
 function AnimatedCounter({ value, suffix = '' }: { value: string; suffix?: string }) {
   return (
     <motion.span
@@ -36,7 +35,7 @@ export default function LandingPage() {
     <main className="min-h-screen bg-[#0a0a0a] overflow-x-hidden">
       <AnimatedBackground />
       
-      {/* Top Banner - Social Proof */}
+      {/* Top Banner */}
       <div className="bg-gradient-to-r from-orange-600 via-amber-500 to-orange-600 text-white py-2 px-4 text-center text-sm font-medium">
         <motion.div
           initial={{ opacity: 0 }}
@@ -44,14 +43,12 @@ export default function LandingPage() {
           className="flex items-center justify-center gap-2"
         >
           <Flame className="w-4 h-4" />
-          <span>47,293 creators are already going viral with VIROL</span>
-          <span className="hidden sm:inline">•</span>
-          <span className="hidden sm:inline">Join them today</span>
+          <span>47,293 creators are already scaling with VIROL</span>
         </motion.div>
       </div>
       
       {/* Nav */}
-      <nav className="fixed top-8 left-0 right-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-lg border-b border-orange-500/10">
+      <nav className="sticky top-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-lg border-b border-orange-500/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <Link href="/" className="flex items-center gap-2">
@@ -63,54 +60,24 @@ export default function LandingPage() {
             
             <div className="hidden md:flex items-center gap-8">
               <a href="#features" className="text-gray-400 hover:text-white transition-colors">Features</a>
-              <a href="#viral-loop" className="text-gray-400 hover:text-white transition-colors">Viral Loop</a>
+              <a href="#growth" className="text-gray-400 hover:text-white transition-colors">Growth Engine</a>
               <a href="#results" className="text-gray-400 hover:text-white transition-colors">Results</a>
               <a href="#faq" className="text-gray-400 hover:text-white transition-colors">FAQ</a>
             </div>
 
-            <GlowButton size="sm">
-              Start Going Viral
-              <ArrowUpRight className="w-4 h-4 ml-1" />
-            </GlowButton>
+            <a href="#waitlist">
+              <GlowButton size="sm">
+                Start Scaling
+                <ArrowUpRight className="w-4 h-4 ml-1" />
+              </GlowButton>
+            </a>
           </div>
         </div>
       </nav>
 
       {/* Hero */}
-      <section className="relative pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+      <section className="relative pt-32 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          {/* Live Stats Bar */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex flex-wrap justify-center gap-8 mb-12 py-6 border-y border-gray-800"
-          >
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white">
-                <AnimatedCounter value="47,293" />
-              </div>
-              <div className="text-sm text-gray-500">Active Users</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-orange-400">
-                <AnimatedCounter value="2.4M+" />
-              </div>
-              <div className="text-sm text-gray-500">Viral Posts Created</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-amber-400">
-                <AnimatedCounter value="890M+" />
-              </div>
-              <div className="text-sm text-gray-500">Total Views Generated</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-green-400">
-                <AnimatedCounter value="12.5x" />
-              </div>
-              <div className="text-sm text-gray-500">Avg. Growth Rate</div>
-            </div>
-          </motion.div>
-
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <motion.div
@@ -124,34 +91,36 @@ export default function LandingPage() {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500/10 border border-orange-500/20 mb-6"
               >
                 <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-orange-400 text-sm font-medium">Used by top creators worldwide</span>
+                <span className="text-orange-400 text-sm font-medium">Trusted by top growth teams</span>
               </motion.div>
 
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6">
-                <span className="text-white">The Content</span>
+                <span className="text-white">Grow.</span>
                 <br />
-                <span className="gradient-text-fire">Viral Machine</span>
+                <span className="gradient-text-fire">Scale.</span>
                 <br />
-                <span className="text-3xl md:text-4xl text-gray-500 font-normal">That Markets Itself</span>
+                <span className="text-white">Market.</span>
+                <br />
+                <span className="text-2xl md:text-3xl text-gray-500 font-normal">All in One AI Dashboard.</span>
               </h1>
               
               <p className="text-xl text-gray-400 mb-8 max-w-lg">
-                VIROL creates, optimizes, and distributes your content across all platforms. 
-                Every post becomes a viral loop. Every view attracts more views.
+                The complete AI-powered growth suite. Create content, automate distribution, 
+                and scale your brand—without the bloat of ten different tools.
               </p>
 
               <div className="flex flex-wrap gap-4">
                 <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10">
                   <TrendingUp className="w-4 h-4 text-green-400" />
-                  <span className="text-gray-300 text-sm">Auto-Viral</span>
+                  <span className="text-gray-300 text-sm">AI Content</span>
                 </div>
                 <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10">
                   <Zap className="w-4 h-4 text-orange-400" />
-                  <span className="text-gray-300 text-sm">Self-Marketing</span>
+                  <span className="text-gray-300 text-sm">Auto-Distribution</span>
                 </div>
                 <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10">
                   <Users className="w-4 h-4 text-blue-400" />
-                  <span className="text-gray-300 text-sm">Infinite Reach</span>
+                  <span className="text-gray-300 text-sm">Unified Analytics</span>
                 </div>
               </div>
             </motion.div>
@@ -161,6 +130,7 @@ export default function LandingPage() {
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
+              id="waitlist"
             >
               <div className="relative">
                 <div className="absolute -inset-4 bg-gradient-to-r from-orange-500/30 to-amber-500/30 rounded-3xl blur-2xl opacity-50" />
@@ -173,8 +143,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* The Viral Loop Graphic */}
-      <section id="viral-loop" className="py-24 px-4 sm:px-6 lg:px-8 bg-[#0a0a0a]">
+      {/* Growth Engine Section - Fixed Viral Loop */}
+      <section id="growth" className="py-24 px-4 sm:px-6 lg:px-8 bg-[#0a0a0a]">
         <div className="max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -183,14 +153,14 @@ export default function LandingPage() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              The <span className="gradient-text-fire">Self-Fueling</span> Viral Loop
+              Your <span className="gradient-text-fire">Growth Engine</span>
             </h2>
             <p className="text-xl text-gray-400">
-              Every piece of content VIROL creates markets the next. Infinite growth, zero effort.
+              Create once. Distribute everywhere. Scale infinitely.
             </p>
           </motion.div>
 
-          {/* Viral Loop Diagram */}
+          {/* Fixed Viral Loop Diagram */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -199,63 +169,60 @@ export default function LandingPage() {
           >
             <div className="absolute inset-0 bg-gradient-to-r from-orange-500/10 to-amber-500/10 rounded-3xl blur-3xl" />
             <div className="relative bg-[#12121a] rounded-3xl p-8 md:p-12 border border-gray-800">
-              <div className="grid md:grid-cols-4 gap-6 items-center">
+              {/* Steps Grid */}
+              <div className="grid md:grid-cols-3 gap-8 relative">
                 {/* Step 1 */}
-                <div className="text-center">
-                  <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mb-4">
+                <div className="text-center relative">
+                  <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mb-4 shadow-lg shadow-blue-500/20">
                     <Sparkles className="w-10 h-10 text-white" />
                   </div>
-                  <h3 className="text-lg font-bold text-white mb-2">AI Creates</h3>
-                  <p className="text-gray-400 text-sm">Viral-optimized content tailored to your audience</p>
-                </div>
-
-                {/* Arrow */}
-                <div className="hidden md:flex justify-center">
-                  <div className="w-full h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full relative">
-                    <div className="absolute right-0 -top-1.5 w-4 h-4 bg-purple-500 rounded-full" />
+                  <div className="text-sm text-blue-400 font-semibold mb-2">STEP 1</div>
+                  <h3 className="text-xl font-bold text-white mb-2">AI Creates</h3>
+                  <p className="text-gray-400 text-sm">Generate viral-ready content, videos, and campaigns tailored to your brand voice</p>
+                  
+                  {/* Arrow to next */}
+                  <div className="hidden md:block absolute top-10 -right-4 w-8">
+                    <ArrowRight className="w-8 h-8 text-gray-600" />
                   </div>
                 </div>
 
                 {/* Step 2 */}
-                <div className="text-center">
-                  <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mb-4">
+                <div className="text-center relative">
+                  <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mb-4 shadow-lg shadow-purple-500/20">
                     <Rocket className="w-10 h-10 text-white" />
                   </div>
-                  <h3 className="text-lg font-bold text-white mb-2">Auto-Distributes</h3>
-                  <p className="text-gray-400 text-sm">Posts to all platforms at optimal viral times</p>
-                </div>
-
-                {/* Arrow */}
-                <div className="hidden md:flex justify-center">
-                  <div className="w-full h-1 bg-gradient-to-r from-pink-500 to-orange-500 rounded-full relative">
-                    <div className="absolute right-0 -top-1.5 w-4 h-4 bg-orange-500 rounded-full" />
+                  <div className="text-sm text-purple-400 font-semibold mb-2">STEP 2</div>
+                  <h3 className="text-xl font-bold text-white mb-2">Auto-Scale</h3>
+                  <p className="text-gray-400 text-sm">Deploy across all channels at optimal times. Never miss a viral moment.</p>
+                  
+                  {/* Arrow to next */}
+                  <div className="hidden md:block absolute top-10 -right-4 w-8">
+                    <ArrowRight className="w-8 h-8 text-gray-600" />
                   </div>
                 </div>
 
                 {/* Step 3 */}
                 <div className="text-center">
-                  <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center mb-4">
-                    <Users className="w-10 h-10 text-white" />
+                  <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center mb-4 shadow-lg shadow-orange-500/20">
+                    <TrendingUp className="w-10 h-10 text-white" />
                   </div>
-                  <h3 className="text-lg font-bold text-white mb-2">Audience Grows</h3>
-                  <p className="text-gray-400 text-sm">New followers become content amplifiers</p>
-                </div>
-
-                {/* Arrow connecting back */}
-                <div className="hidden md:block absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-8">
-                  <div className="flex flex-col items-center">
-                    <div className="w-1 h-8 bg-gradient-to-b from-orange-500 to-green-500" />
-                    <div className="w-4 h-4 bg-green-500 rounded-full" />
-                  </div>
+                  <div className="text-sm text-orange-400 font-semibold mb-2">STEP 3</div>
+                  <h3 className="text-xl font-bold text-white mb-2">Optimize & Repeat</h3>
+                  <p className="text-gray-400 text-sm">AI learns from performance data. Every cycle improves results.</p>
                 </div>
               </div>
 
-              {/* Center Badge */}
-              <div className="mt-12 text-center">
-                <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30">
-                  <Target className="w-5 h-5 text-green-400" />
-                  <span className="text-green-400 font-semibold">Loop Repeats → More Growth → More Content</span>
+              {/* Bottom Loop Indicator */}
+              <div className="mt-12 pt-8 border-t border-gray-800">
+                <div className="flex items-center justify-center gap-4">
+                  <div className="flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30">
+                    <Target className="w-5 h-5 text-green-400" />
+                    <span className="text-green-400 font-semibold">Continuous Growth Loop</span>
+                  </div>
                 </div>
+                <p className="text-center text-gray-500 mt-4 text-sm">
+                  More content → More data → Better AI → More growth
+                </p>
               </div>
             </div>
           </motion.div>
@@ -297,20 +264,11 @@ export default function LandingPage() {
                 >
                   <Play className="w-8 h-8 text-white ml-1" fill="white" />
                 </motion.button>
-
-                <div className="absolute inset-0 pointer-events-none opacity-30">
-                  <div className="absolute top-8 left-8 right-8 h-12 bg-white/5 rounded-lg" />
-                  <div className="absolute top-28 left-8 w-64 bottom-8 bg-white/5 rounded-lg" />
-                  <div className="absolute top-28 left-80 right-8 bottom-8 bg-white/5 rounded-lg" />
-                </div>
               </div>
             </div>
           </motion.div>
         </div>
       </section>
-
-      {/* Logo Marquee */}
-      <LogoMarquee />
 
       {/* Features */}
       <section id="features" className="py-24 px-4 sm:px-6 lg:px-8 bg-[#0a0a0a]">
@@ -322,21 +280,21 @@ export default function LandingPage() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Create Once. <span className="gradient-text-fire">Viral Everywhere.</span>
+              One Dashboard. <span className="gradient-text-fire">Infinite Scale.</span>
             </h2>
             <p className="text-xl text-gray-400">
-              One dashboard. Infinite distribution. Self-perpetuating growth.
+              Everything you need to grow—unified in one powerful platform.
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { title: 'Viral AI Writer', desc: 'Creates content proven to go viral in your niche', icon: '✍️' },
-              { title: 'Auto-Clipper', desc: 'Turns long content into viral short-form', icon: '✂️' },
-              { title: 'Smart Poster', desc: 'Posts at optimal viral times automatically', icon: '📱' },
-              { title: 'Growth Analytics', desc: 'Predicts viral potential before posting', icon: '📊' },
-              { title: 'Viral Remix', desc: 'Recreates your top-performing content', icon: '🔄' },
-              { title: 'Audience Loop', desc: 'Turns viewers into content amplifiers', icon: '🔄' },
+              { title: 'AI Content Studio', desc: 'Generate blogs, videos, ads, and social posts that convert', icon: '✍️' },
+              { title: 'Smart Distribution', desc: 'Auto-post to all platforms at peak engagement times', icon: '🚀' },
+              { title: 'Video Engine', desc: 'Clip, edit, and optimize video content automatically', icon: '🎬' },
+              { title: 'Growth Analytics', desc: 'Track ROI across all channels in real-time', icon: '📊' },
+              { title: 'Audience Intelligence', desc: 'AI learns what your audience loves', icon: '🎯' },
+              { title: 'Campaign Manager', desc: 'Run ads across Meta, Google, and more from one place', icon: '💰' },
             ].map((feature, i) => (
               <motion.div
                 key={i}
@@ -367,15 +325,15 @@ export default function LandingPage() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Real Results. <span className="gradient-text-fire">Real Viral Growth.</span>
+              Real Teams. <span className="gradient-text-fire">Real Results.</span>
             </h2>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { name: 'Sarah Chen', handle: '@sarahbuilds', growth: '+1.2M', platform: 'TikTok', quote: 'VIROL turned my side project into my full-time income.' },
-              { name: 'Marcus Johnson', handle: '@mjmedia', growth: '+890K', platform: 'Instagram', quote: 'My content reaches 10x more people with zero extra work.' },
-              { name: 'Elena Rodriguez', handle: '@elenatech', growth: '+2.1M', platform: 'YouTube', quote: 'The viral loop just keeps building. Insane growth.' },
+              { name: 'Sarah Chen', handle: '@sarahbuilds', growth: '+1.2M', metric: 'Monthly Reach', quote: 'VIROL replaced our entire content team. Best investment we made.' },
+              { name: 'Marcus Johnson', handle: '@mjmedia', growth: '340%', metric: 'Engagement Rate', quote: 'Our content output increased 10x with the same team size.' },
+              { name: 'Elena Rodriguez', handle: '@elenatech', growth: '$2.4M', metric: 'Revenue Growth', quote: 'The ROI is insane. Paid for itself in the first month.' },
             ].map((testimonial, i) => (
               <motion.div
                 key={i}
@@ -394,8 +352,8 @@ export default function LandingPage() {
                 </div>
                 <p className="text-gray-300 mb-4">"{testimonial.quote}"</p>
                 <div className="flex items-center justify-between">
-                  <span className="text-green-400 font-bold">{testimonial.growth} followers</span>
-                  <span className="text-gray-500 text-sm">{testimonial.platform}</span>
+                  <span className="text-green-400 font-bold">{testimonial.growth}</span>
+                  <span className="text-gray-500 text-sm">{testimonial.metric}</span>
                 </div>
               </motion.div>
             ))}
@@ -415,18 +373,20 @@ export default function LandingPage() {
             viewport={{ once: true }}
           >
             <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">
-              Ready to Go <span className="gradient-text-fire">Viral?</span>
+              Ready to <span className="gradient-text-fire">Scale?</span>
             </h2>
             <p className="text-xl text-gray-400 mb-4">
-              Join 47,293 creators already using VIROL.
+              Join 47,293 brands growing with VIROL.
             </p>
             <p className="text-lg text-orange-400 mb-8">
               Limited spots available. Price increases soon.
             </p>
-            <GlowButton size="lg">
-              <Flame className="w-5 h-5 mr-2" />
-              Start Going Viral
-            </GlowButton>
+            <a href="#waitlist">
+              <GlowButton size="lg">
+                <Flame className="w-5 h-5 mr-2" />
+                Start Scaling Now
+              </GlowButton>
+            </a>
           </motion.div>
         </div>
       </section>

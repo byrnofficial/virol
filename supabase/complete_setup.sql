@@ -492,5 +492,190 @@ CREATE TRIGGER update_brand_kits_updated_at BEFORE UPDATE ON brand_kits FOR EACH
 CREATE TRIGGER update_integrations_updated_at BEFORE UPDATE ON integrations FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
 -- =====================================================
+-- 18. CREDITS SYSTEM - User credit balances
+-- =====================================================
+
+-- Add credits column to users table
+ALTER TABLE users ADD COLUMN IF NOT EXISTS credits INTEGER DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS lifetime_credits_earned INTEGER DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS lifetime_credits_used INTEGER DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS plan TEXT DEFAULT 'free' CHECK (plan IN ('free', 'starter', 'growth', 'scale', 'enterprise'));
+
+-- =====================================================
+-- 19. CREDIT TRANSACTIONS TABLE
+-- =====================================================
+CREATE TABLE IF NOT EXISTS credit_transactions (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  amount INTEGER NOT NULL,
+  type TEXT NOT NULL CHECK (type IN ('purchase', 'usage', 'refund', 'bonus', 'subscription', 'rollover')),
+  description TEXT,
+  feature_type TEXT CHECK (feature_type IN ('content', 'video_clip', 'broll', 'social_post', 'seo_analysis', 'email_campaign', 'research', 'visual_design', 'ad_campaign', 'x_post')),
+  metadata JSONB DEFAULT '{}',
+  stripe_payment_intent_id TEXT,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS credit_transactions_user_id_idx ON credit_transactions(user_id);
+CREATE INDEX IF NOT EXISTS credit_transactions_type_idx ON credit_transactions(type);
+CREATE INDEX IF NOT EXISTS credit_transactions_created_at_idx ON credit_transactions(created_at);
+
+ALTER TABLE credit_transactions ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Users can view own transactions" ON credit_transactions
+  FOR SELECT USING (auth.uid() = user_id);
+
+-- Allow service role to insert transactions
+CREATE POLICY "Service can insert transactions" ON credit_transactions
+  FOR INSERT WITH CHECK (true);
+
+-- =====================================================
+-- 20. SUBSCRIPTIONS TABLE
+-- =====================================================
+CREATE TABLE IF NOT EXISTS subscriptions (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  stripe_subscription_id TEXT UNIQUE,
+  stripe_customer_id TEXT,
+  plan TEXT NOT NULL CHECK (plan IN ('starter', 'growth', 'scale', 'enterprise')),
+  status TEXT DEFAULT 'active' CHECK (status IN ('active', 'canceled', 'past_due', 'paused', 'trialing')),
+  current_period_start TIMESTAMP WITH TIME ZONE,
+  current_period_end TIMESTAMP WITH TIME ZONE,
+  cancel_at_period_end BOOLEAN DEFAULT false,
+  credits_included INTEGER DEFAULT 0,
+  amount DECIMAL(10,2),
+  currency TEXT DEFAULT 'usd',
+  interval TEXT CHECK (interval IN ('month', 'year')),
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS subscriptions_user_id_idx ON subscriptions(user_id);
+CREATE INDEX IF NOT EXISTS subscriptions_stripe_id_idx ON subscriptions(stripe_subscription_id);
+CREATE INDEX IF NOT EXISTS subscriptions_status_idx ON subscriptions(status);
+
+ALTER TABLE subscriptions ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Users can view own subscription" ON subscriptions
+  FOR SELECT USING (auth.uid() = user_id);
+
+-- =====================================================
+-- 21. PAYMENTS TABLE
+-- =====================================================
+CREATE TABLE IF NOT EXISTS payments (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  stripe_payment_intent_id TEXT UNIQUE,
+  stripe_invoice_id TEXT,
+  subscription_id UUID REFERENCES subscriptions(id),
+  amount DECIMAL(10,2) NOT NULL,
+  currency TEXT DEFAULT 'usd',
+  status TEXT DEFAULT 'succeeded' CHECK (status IN ('succeeded', 'pending', 'failed', 'refunded', 'disputed')),
+  description TEXT,
+  metadata JSONB DEFAULT '{}',
+  refunded_amount DECIMAL(10,2) DEFAULT 0,
+  refund_reason TEXT,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS payments_user_id_idx ON payments(user_id);
+CREATE INDEX IF NOT EXISTS payments_stripe_id_idx ON payments(stripe_payment_intent_id);
+CREATE INDEX IF NOT EXISTS payments_status_idx ON payments(status);
+CREATE INDEX IF NOT EXISTS payments_created_at_idx ON payments(created_at);
+
+ALTER TABLE payments ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Users can view own payments" ON payments
+  FOR SELECT USING (auth.uid() = user_id);
+
+-- =====================================================
+-- 22. CREDIT PACKAGES TABLE (for one-time purchases)
+-- =====================================================
+CREATE TABLE IF NOT EXISTS credit_packages (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  name TEXT NOT NULL,
+  credits INTEGER NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  currency TEXT DEFAULT 'usd',
+  stripe_price_id TEXT,
+  is_active BOOLEAN DEFAULT true,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- Insert default credit packages
+INSERT INTO credit_packages (name, credits, price) VALUES
+  ('Starter Pack', 500, 9.99),
+  ('Pro Pack', 1500, 24.99),
+  ('Power Pack', 5000, 69.99),
+  ('Mega Pack', 15000, 149.99)
+ON CONFLICT DO NOTHING;
+
+-- =====================================================
+-- CREDITS FUNCTIONS & TRIGGERS
+-- =====================================================
+
+-- Function to use credits
+CREATE OR REPLACE FUNCTION use_credits(
+  p_user_id UUID,
+  p_amount INTEGER,
+  p_feature_type TEXT,
+  p_description TEXT
+)
+RETURNS BOOLEAN AS $$
+DECLARE
+  v_current_credits INTEGER;
+BEGIN
+  -- Get current credits
+  SELECT credits INTO v_current_credits FROM users WHERE id = p_user_id;
+  
+  -- Check if user has enough credits
+  IF v_current_credits < p_amount THEN
+    RETURN false;
+  END IF;
+  
+  -- Deduct credits
+  UPDATE users 
+  SET 
+    credits = credits - p_amount,
+    lifetime_credits_used = lifetime_credits_used + p_amount,
+    updated_at = NOW()
+  WHERE id = p_user_id;
+  
+  -- Record transaction
+  INSERT INTO credit_transactions (user_id, amount, type, feature_type, description)
+  VALUES (p_user_id, -p_amount, 'usage', p_feature_type, p_description);
+  
+  RETURN true;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Function to add credits
+CREATE OR REPLACE FUNCTION add_credits(
+  p_user_id UUID,
+  p_amount INTEGER,
+  p_type TEXT,
+  p_description TEXT,
+  p_metadata JSONB DEFAULT '{}'
+)
+RETURNS VOID AS $$
+BEGIN
+  -- Add credits
+  UPDATE users 
+  SET 
+    credits = credits + p_amount,
+    lifetime_credits_earned = lifetime_credits_earned + p_amount,
+    updated_at = NOW()
+  WHERE id = p_user_id;
+  
+  -- Record transaction
+  INSERT INTO credit_transactions (user_id, amount, type, description, metadata)
+  VALUES (p_user_id, p_amount, p_type, p_description, p_metadata);
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Trigger for subscription updated_at
+CREATE TRIGGER update_subscriptions_updated_at BEFORE UPDATE ON subscriptions FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+-- =====================================================
 -- DONE! All tables created with RLS policies.
 -- =====================================================

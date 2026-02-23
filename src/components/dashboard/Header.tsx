@@ -1,12 +1,55 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Bell, Search, User, CreditCard } from 'lucide-react'
-import { useState } from 'react'
+import { Bell, Search, User, Coins } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { createClient } from '@/lib/supabase/client'
+import Link from 'next/link'
 
 export function Header() {
   const [notifications] = useState(3)
-  const [credits] = useState(1250)
+  const [credits, setCredits] = useState(0)
+  const [user, setUser] = useState<{id: string, email: string} | null>(null)
+  const supabase = createClient()
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      const { data: { user: authUser } } = await supabase.auth.getUser()
+      if (authUser) {
+        setUser({ id: authUser.id, email: authUser.email || '' })
+        
+        // Fetch user credits
+        const { data } = await supabase
+          .from('users')
+          .select('credits')
+          .eq('id', authUser.id)
+          .single()
+        
+        if (data) {
+          setCredits(data.credits || 0)
+        }
+      }
+    }
+    
+    fetchUserData()
+    
+    // Subscribe to credit changes
+    const channel = supabase
+      .channel('credits')
+      .on('postgres_changes', 
+        { event: 'UPDATE', schema: 'public', table: 'users' },
+        (payload) => {
+          if (payload.new.id === user?.id) {
+            setCredits(payload.new.credits || 0)
+          }
+        }
+      )
+      .subscribe()
+    
+    return () => {
+      supabase.removeChannel(channel)
+    }
+  }, [])
 
   return (
     <header className="h-16 bg-[#0a0a0f]/80 backdrop-blur-xl border-b border-cyan-500/10 flex items-center justify-between px-6 sticky top-0 z-40">
@@ -25,13 +68,15 @@ export function Header() {
       {/* Right Section */}
       <div className="flex items-center gap-4">
         {/* Credits */}
-        <motion.div
-          whileHover={{ scale: 1.02 }}
-          className="flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-cyan-500/10 to-purple-600/10 rounded-lg border border-cyan-500/20"
-        >
-          <CreditCard className="w-4 h-4 text-cyan-400" />
-          <span className="text-sm font-medium text-cyan-400">{credits.toLocaleString()} credits</span>
-        </motion.div>
+        <Link href="/pricing">
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            className="flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-orange-500/10 to-amber-500/10 rounded-lg border border-orange-500/20 cursor-pointer"
+          >
+            <Coins className="w-4 h-4 text-orange-400" />
+            <span className="text-sm font-medium text-orange-400">{credits.toLocaleString()} credits</span>
+          </motion.div>
+        </Link>
 
         {/* Notifications */}
         <motion.button

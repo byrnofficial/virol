@@ -42,7 +42,7 @@ export default function LoginPage() {
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center">
               <Flame className="w-6 h-6 text-white" />
             </div>
-            <span className="text-2xl font-bold gradient-text-fire">NEXUS AI</span>
+            <span className="text-2xl font-bold gradient-text-fire">VIROL</span>
           </Link>
 
           {/* Header */}
@@ -51,8 +51,8 @@ export default function LoginPage() {
           </h1>
           <p className="text-gray-400 mb-8">
             {isSignUp 
-              ? 'Start creating amazing content with AI' 
-              : 'Sign in to continue creating content'}
+              ? 'Start scaling your content with AI' 
+              : 'Sign in to continue growing your brand'}
           </p>
 
           {/* OAuth Buttons */}
@@ -79,13 +79,13 @@ export default function LoginPage() {
             <div>
               <label className="block text-sm font-medium text-gray-400 mb-2">Email</label>
               <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 z-10" />
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="input-warm pl-12"
+                  className="w-full pl-12 pr-4 py-3 bg-[#111111] border border-gray-800 rounded-xl text-white placeholder-gray-600 focus:border-orange-500 focus:outline-none transition-all"
                   required
                 />
               </div>
@@ -94,19 +94,19 @@ export default function LoginPage() {
             <div>
               <label className="block text-sm font-medium text-gray-400 mb-2">Password</label>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 z-10" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="input-warm pl-12 pr-12"
+                  placeholder="Enter your password"
+                  className="w-full pl-12 pr-12 py-3 bg-[#111111] border border-gray-800 rounded-xl text-white placeholder-gray-600 focus:border-orange-500 focus:outline-none transition-all"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white z-10"
                 >
                   {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
@@ -157,25 +157,25 @@ export default function LoginPage() {
           >
             <div className="flex items-center gap-2 mb-6">
               <Sparkles className="w-6 h-6 text-orange-400" />
-              <span className="text-orange-400 font-medium">AI-Powered Content</span>
+              <span className="text-orange-400 font-medium">AI-Powered Growth</span>
             </div>
             <h2 className="text-4xl font-bold text-white mb-4">
-              Create content 10x faster with AI
+              Scale your content 10x faster
             </h2>
             <p className="text-gray-300 text-lg mb-8">
-              Join thousands of marketers who are transforming their content strategy with NEXUS AI.
+              Join 47,293 brands who are transforming their growth strategy with VIROL.
             </p>
             
             {/* Testimonial */}
             <div className="bg-[#111111]/80 backdrop-blur-xl rounded-2xl border border-orange-500/20 p-6">
               <p className="text-gray-300 mb-4">
-                "NEXUS AI has completely transformed how we create content. What used to take weeks now takes hours."
+                "VIROL replaced our entire marketing stack. What used to take 10 tools now takes one."
               </p>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-400 to-amber-500" />
                 <div>
                   <p className="text-white font-medium">Sarah Chen</p>
-                  <p className="text-gray-500 text-sm">VP Marketing, TechFlow</p>
+                  <p className="text-gray-500 text-sm">VP Growth, TechFlow</p>
                 </div>
               </div>
             </div>
