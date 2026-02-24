@@ -1,127 +1,86 @@
 'use client'
 
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { 
   LayoutDashboard, 
   Video, 
-  Wand2, 
-  Scissors,
-  Twitter,
-  FileText,
-  Search,
-  Calendar,
-  Target,
-  BarChart3,
-  Palette,
-  Mail,
+  Sparkles,
+  ImageIcon,
+  Type,
   Settings,
   LogOut,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
-  Crosshair,
-  Users,
-  Briefcase,
-  Image,
-  Layers,
   Zap,
-  Gift,
-  HelpCircle,
-  BookOpen,
   Plus,
-  Bookmark,
-  Sliders,
-  Puzzle
+  Wand2
 } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-// Main navigation groups
+// Beta badge component
+function BetaBadge() {
+  return (
+    <span className="px-1.5 py-0.5 text-[10px] font-medium bg-orange-500/20 text-orange-400 rounded-full border border-orange-500/30">
+      BETA
+    </span>
+  )
+}
+
+// Main navigation - Focused on YouTube Shorts
 const mainNavItems = [
-  { icon: LayoutDashboard, label: 'Dashboard', href: '/app' },
-  { icon: Calendar, label: 'Content Calendar', href: '/app/calendar' },
-  { icon: Layers, label: 'Content Plan', href: '/app/content-plan' },
-  { icon: Briefcase, label: 'Brand Kit', href: '/app/brand-kit' },
-  { icon: BarChart3, label: 'Insights', href: '/app/insights' },
+  { icon: LayoutDashboard, label: 'Dashboard', href: '/app', beta: false },
+  { icon: Plus, label: 'Create Short', href: '/app/shorts/create', beta: false, highlight: true },
+  { icon: Video, label: 'My Shorts', href: '/app/shorts', beta: false },
 ]
 
-// Creation tools
-const creationItems = [
-  { icon: FileText, label: 'Content Creator', href: '/app/content' },
-  { icon: Video, label: 'Video Clipping', href: '/app/video-clipping' },
-  { icon: Wand2, label: 'B-Roll Gen', href: '/app/broll' },
-  { icon: Scissors, label: 'Video Editor', href: '/app/editor' },
-  { icon: Palette, label: 'Visual Design', href: '/app/design' },
+// AI Tools
+const aiToolsItems = [
+  { icon: Wand2, label: 'AI Video Gen', href: '/app/shorts/generate', beta: true },
+  { icon: ImageIcon, label: 'Thumbnail Maker', href: '/app/shorts/thumbnail', beta: true },
+  { icon: Type, label: 'Title & SEO', href: '/app/shorts/seo', beta: true },
+  { icon: Sparkles, label: 'Script Writer', href: '/app/shorts/script', beta: true },
 ]
 
-// Social & Distribution
-const socialItems = [
-  { icon: Twitter, label: 'X Manager', href: '/app/x-manager' },
-  { icon: Calendar, label: 'Scheduler', href: '/app/scheduler' },
-  { icon: Target, label: 'Ad Manager', href: '/app/ads' },
-  { icon: Mail, label: 'Email Automation', href: '/app/email' },
-]
-
-// Research & Optimization
-const researchItems = [
-  { icon: Search, label: 'SEO Optimizer', href: '/app/seo' },
-  { icon: Crosshair, label: 'Hunter', href: '/app/hunter' },
-  { icon: BarChart3, label: 'Market Research', href: '/app/research' },
-]
-
-// Resources
-const resourceItems = [
-  { icon: Image, label: 'Media Library', href: '/app/media-library' },
-  { icon: Bookmark, label: 'Saved Content', href: '/app/saved' },
-  { icon: Sliders, label: 'Preferences', href: '/app/preferences' },
-  { icon: Puzzle, label: 'Integrations', href: '/app/integrations' },
-]
-
-// Community
-const communityItems = [
-  { icon: Users, label: 'Community', href: '/app/community' },
-  { icon: Gift, label: 'Refer & Earn', href: '/app/refer' },
-  { icon: Plus, label: 'Invite Team', href: '/app/team' },
-  { icon: BookOpen, label: 'Help & Learn', href: '/app/help' },
+// Settings & Other
+const bottomItems = [
+  { icon: Zap, label: 'Credits', href: '/app/credits', beta: false },
+  { icon: Settings, label: 'Settings', href: '/app/preferences', beta: false },
 ]
 
 export function Sidebar() {
   const [isCollapsed, setIsCollapsed] = useState(false)
   const pathname = usePathname()
 
-  const renderNavItem = (item: { icon: any, label: string, href: string }) => {
+  const renderNavItem = (item: { 
+    icon: any, 
+    label: string, 
+    href: string, 
+    beta?: boolean,
+    highlight?: boolean 
+  }) => {
     const isActive = pathname === item.href
     return (
       <Link href={item.href} key={item.href}>
         <motion.div
-          whileHover={{ x: 4 }}
+          whileHover={{ x: 2 }}
           className={`
-            flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200
-            ${isActive 
-              ? 'bg-gradient-to-r from-orange-500/20 to-amber-500/20 text-orange-400 border border-orange-500/30' 
-              : 'text-gray-400 hover:text-white hover:bg-white/5'
+            flex items-center gap-2 px-3 py-2.5 rounded-lg transition-all duration-200 mb-1
+            ${item.highlight 
+              ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/25' 
+              : isActive 
+                ? 'bg-orange-500/10 text-orange-400 border border-orange-500/20' 
+                : 'text-gray-400 hover:text-white hover:bg-white/5'
             }
           `}
         >
-          <item.icon className={`w-5 h-5 flex-shrink-0 ${isActive ? 'text-orange-400' : ''}`} />
-          <AnimatePresence>
-            {!isCollapsed && (
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="text-sm font-medium whitespace-nowrap"
-              >
-                {item.label}
-              </motion.span>
-            )}
-          </AnimatePresence>
-          {isActive && !isCollapsed && (
-            <motion.div
-              layoutId="activeIndicator"
-              className="ml-auto w-1.5 h-1.5 rounded-full bg-orange-400"
-            />
+          <item.icon className={`w-4 h-4 ${item.highlight ? 'text-white' : ''}`} />
+          {!isCollapsed && (
+            <>
+              <span className="text-sm font-medium flex-1">{item.label}</span>
+              {item.beta && <BetaBadge />}
+            </>
           )}
         </motion.div>
       </Link>
@@ -131,194 +90,85 @@ export function Sidebar() {
   return (
     <motion.aside
       initial={false}
-      animate={{ width: isCollapsed ? 80 : 280 }}
-      className="fixed left-0 top-0 h-screen bg-[#0a0a0f] border-r border-orange-500/10 z-50 flex flex-col overflow-hidden"
+      animate={{ width: isCollapsed ? 60 : 220 }}
+      className="h-screen bg-[#0a0a0a] border-r border-gray-800 flex flex-col sticky top-0 z-40"
     >
       {/* Logo */}
-      <div className="p-4 border-b border-orange-500/10">
-        <Link href="/app" className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center flex-shrink-0">
-            <Sparkles className="w-5 h-5 text-white" />
+      <div className="p-3 border-b border-gray-800 flex items-center justify-between">
+        {!isCollapsed && (
+          <Link href="/app" className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center">
+              <Video className="w-4 h-4 text-white" />
+            </div>
+            <div>
+              <span className="text-sm font-bold text-white">VIROL</span>
+              <span className="block text-[10px] text-orange-400">Shorts Studio</span>
+            </div>
+          </Link>
+        )}
+        {isCollapsed && (
+          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center mx-auto">
+            <Video className="w-4 h-4 text-white" />
           </div>
-          <AnimatePresence>
-            {!isCollapsed && (
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="text-xl font-bold gradient-text-fire whitespace-nowrap"
-              >
-                NEXUS AI
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </Link>
+        )}
       </div>
 
-      {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto py-4 px-2 space-y-6">
-        {/* Main */}
-        <div>
-          <AnimatePresence>
-            {!isCollapsed && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="px-3 mb-2 text-xs font-semibold text-gray-600 uppercase tracking-wider"
-              >
-                Main
-              </motion.p>
-            )}
-          </AnimatePresence>
-          <div className="space-y-1">
-            {mainNavItems.map(renderNavItem)}
-          </div>
+      {/* Main Navigation */}
+      <div className="flex-1 overflow-y-auto py-3 px-2">
+        {/* Create Button */}
+        <div className="mb-4">
+          {renderNavItem(mainNavItems[1])}
         </div>
 
-        {/* Create */}
-        <div>
-          <AnimatePresence>
-            {!isCollapsed && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="px-3 mb-2 text-xs font-semibold text-gray-600 uppercase tracking-wider"
-              >
-                Create
-              </motion.p>
-            )}
-          </AnimatePresence>
-          <div className="space-y-1">
-            {creationItems.map(renderNavItem)}
-          </div>
+        {/* Main Nav */}
+        <div className="mb-6">
+          {!isCollapsed && (
+            <p className="px-3 text-xs font-medium text-gray-600 uppercase tracking-wider mb-2">
+              Main
+            </p>
+          )}
+          {mainNavItems.filter((_, i) => i !== 1).map(renderNavItem)}
         </div>
 
-        {/* Distribute */}
-        <div>
-          <AnimatePresence>
-            {!isCollapsed && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="px-3 mb-2 text-xs font-semibold text-gray-600 uppercase tracking-wider"
-              >
-                Distribute
-              </motion.p>
-            )}
-          </AnimatePresence>
-          <div className="space-y-1">
-            {socialItems.map(renderNavItem)}
-          </div>
+        {/* AI Tools */}
+        <div className="mb-6">
+          {!isCollapsed && (
+            <p className="px-3 text-xs font-medium text-gray-600 uppercase tracking-wider mb-2">
+              AI Tools
+            </p>
+          )}
+          {aiToolsItems.map(renderNavItem)}
         </div>
 
-        {/* Research */}
+        {/* Bottom Items */}
         <div>
-          <AnimatePresence>
-            {!isCollapsed && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="px-3 mb-2 text-xs font-semibold text-gray-600 uppercase tracking-wider"
-              >
-                Research
-              </motion.p>
-            )}
-          </AnimatePresence>
-          <div className="space-y-1">
-            {researchItems.map(renderNavItem)}
-          </div>
+          {!isCollapsed && (
+            <p className="px-3 text-xs font-medium text-gray-600 uppercase tracking-wider mb-2">
+              Account
+            </p>
+          )}
+          {bottomItems.map(renderNavItem)}
         </div>
+      </div>
 
-        {/* Resources */}
-        <div>
-          <AnimatePresence>
-            {!isCollapsed && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="px-3 mb-2 text-xs font-semibold text-gray-600 uppercase tracking-wider"
-              >
-                Resources
-              </motion.p>
-            )}
-          </AnimatePresence>
-          <div className="space-y-1">
-            {resourceItems.map(renderNavItem)}
-          </div>
-        </div>
-
-        {/* Community */}
-        <div>
-          <AnimatePresence>
-            {!isCollapsed && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="px-3 mb-2 text-xs font-semibold text-gray-600 uppercase tracking-wider"
-              >
-                Community
-              </motion.p>
-            )}
-          </AnimatePresence>
-          <div className="space-y-1">
-            {communityItems.map(renderNavItem)}
-          </div>
-        </div>
-      </nav>
-
-      {/* Bottom Actions */}
-      <div className="p-4 border-t border-orange-500/10 space-y-2">
-        <motion.button
-          whileHover={{ x: 4 }}
-          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 w-full transition-all duration-200"
-        >
-          <Settings className="w-5 h-5 flex-shrink-0" />
-          <AnimatePresence>
-            {!isCollapsed && (
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="text-sm font-medium whitespace-nowrap"
-              >
-                Settings
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </motion.button>
-
-        <motion.button
-          whileHover={{ x: 4 }}
-          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-red-400 hover:bg-red-500/10 w-full transition-all duration-200"
-        >
-          <LogOut className="w-5 h-5 flex-shrink-0" />
-          <AnimatePresence>
-            {!isCollapsed && (
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="text-sm font-medium whitespace-nowrap"
-              >
-                Logout
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </motion.button>
-
-        {/* Collapse Toggle */}
+      {/* Collapse Button & Logout */}
+      <div className="p-2 border-t border-gray-800">
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="mt-2 w-full flex items-center justify-center p-2 rounded-lg text-gray-500 hover:text-orange-400 hover:bg-orange-500/10 transition-all duration-200"
+          className="w-full flex items-center justify-center p-2 text-gray-500 hover:text-white hover:bg-white/5 rounded-lg transition-colors mb-1"
         >
-          {isCollapsed ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
+          {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
         </button>
+        
+        <Link href="/">
+          <motion.div
+            whileHover={{ x: 2 }}
+            className="flex items-center gap-2 px-3 py-2 text-gray-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all cursor-pointer"
+          >
+            <LogOut className="w-4 h-4" />
+            {!isCollapsed && <span className="text-sm">Logout</span>}
+          </motion.div>
+        </Link>
       </div>
     </motion.aside>
   )
