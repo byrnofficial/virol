@@ -1,35 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  /* Blaze.ai Inspired Color Scheme - Warm Orange/Amber */
-  --background: #0a0a0a;
-  --background-secondary: #111111;
-  --background-tertiary: #1a1a1a;
-  --foreground: #fafafa;
+  /* Virol.io Green Color Scheme */
+  --background: #050505;
+  --background-secondary: #0a0a0a;
+  --background-tertiary: #111111;
+  --foreground: #ffffff;
   --foreground-muted: #a3a3a3;
   
-  /* Primary Orange/Amber */
-  --primary: #f97316;
-  --primary-light: #fb923c;
-  --primary-dark: #ea580c;
-  --primary-glow: rgba(249, 115, 22, 0.3);
+  /* Primary Green */
+  --primary: #22c55e;
+  --primary-light: #4ade80;
+  --primary-dark: #16a34a;
+  --primary-glow: rgba(34, 197, 94, 0.3);
   
-  /* Secondary Warm Colors */
-  --secondary: #fbbf24;
-  --secondary-light: #fcd34d;
-  --accent: #ef4444;
-  --accent-light: #f87171;
+  /* Secondary Colors */
+  --secondary: #14b8a6;
+  --secondary-light: #2dd4bf;
+  --accent: #84cc16;
+  --accent-light: #a3e635;
   
   /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #f97316 0%, #fbbf24 50%, #ef4444 100%);
-  --gradient-warm: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
-  --gradient-fire: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+  --gradient-primary: linear-gradient(135deg, #22c55e 0%, #14b8a6 100%);
+  --gradient-warm: linear-gradient(135deg, #22c55e 0%, #4ade80 100%);
+  --gradient-fire: linear-gradient(135deg, #84cc16 0%, #22c55e 100%);
   
   /* UI Colors */
-  --border-subtle: rgba(249, 115, 22, 0.15);
-  --border-active: rgba(249, 115, 22, 0.5);
-  --surface: rgba(26, 26, 26, 0.8);
-  --surface-hover: rgba(38, 38, 38, 0.9);
+  --border-subtle: rgba(34, 197, 94, 0.15);
+  --border-active: rgba(34, 197, 94, 0.5);
+  --surface: rgba(17, 17, 17, 0.8);
+  --surface-hover: rgba(26, 26, 26, 0.9);
+  
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', serif;
 }
 
 @theme inline {

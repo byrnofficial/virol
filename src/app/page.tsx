@@ -1,416 +1,283 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { Sparkles, TrendingUp, Users, Zap, Play, Youtube, Instagram, ArrowUpRight, Flame, Target, Rocket, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import { AnimatedBackground } from '@/components/ui/AnimatedBackground'
-import { GlowButton } from '@/components/ui/GlowButton'
-import { WaitlistForm } from '@/components/landing/WaitlistForm'
-import { LogoMarquee } from '@/components/landing/LogoMarquee'
-import { FAQSection } from '@/components/landing/FAQSection'
+import { motion } from 'framer-motion'
 
-function XIcon({ className }: { className?: string }) {
+export default function HomePage() {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  )
-}
-
-function AnimatedCounter({ value, suffix = '' }: { value: string; suffix?: string }) {
-  return (
-    <motion.span
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="tabular-nums"
-    >
-      {value}{suffix}
-    </motion.span>
-  )
-}
-
-export default function LandingPage() {
-  return (
-    <main className="min-h-screen bg-[#0a0a0a] overflow-x-hidden">
-      <AnimatedBackground />
-      
-      {/* Top Banner */}
-      <div className="bg-gradient-to-r from-orange-600 via-amber-500 to-orange-600 text-white py-2 px-4 text-center text-sm font-medium">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="flex items-center justify-center gap-2"
-        >
-          <Flame className="w-4 h-4" />
-          <span>47,293 creators are already scaling with VIROL</span>
-        </motion.div>
+    <div className="min-h-screen bg-[#050505] text-white overflow-x-hidden selection:bg-green-500/30 selection:text-green-200">
+      {/* Background */}
+      <div className="fixed top-0 w-full h-screen -z-10 opacity-50 brightness-75" style={{ maskImage: 'linear-gradient(to bottom, transparent, black 0%, black 80%, transparent)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, black 0%, black 80%, transparent)' }}>
+        <div className="top-0 w-full -z-10 absolute h-full">
+          <div data-us-project="inzENTvhzS9plyop7Z6g" className="absolute w-full h-full left-0 top-0 -z-10"></div>
+          <script dangerouslySetInnerHTML={{
+            __html: `!function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();`
+          }} />
+        </div>
       </div>
-      
-      {/* Nav */}
-      <nav className="sticky top-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-lg border-b border-orange-500/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center">
-                <Flame className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-2xl font-bold gradient-text-fire">VIROL</span>
-            </Link>
-            
-            <div className="hidden md:flex items-center gap-8">
-              <a href="#features" className="text-gray-400 hover:text-white transition-colors">Features</a>
-              <a href="#growth" className="text-gray-400 hover:text-white transition-colors">Growth Engine</a>
-              <a href="#results" className="text-gray-400 hover:text-white transition-colors">Results</a>
-              <a href="#faq" className="text-gray-400 hover:text-white transition-colors">FAQ</a>
-            </div>
 
-            <a href="#waitlist">
-              <GlowButton size="sm">
-                Start Scaling
-                <ArrowUpRight className="w-4 h-4 ml-1" />
-              </GlowButton>
-            </a>
+      {/* Navigation */}
+      <nav className="fixed z-50 bg-[#050505]/80 w-full border-white/5 border-b top-0 backdrop-blur-md">
+        <div className="flex h-16 max-w-7xl mx-auto px-6 items-center justify-between">
+          <Link href="/" className="flex items-center gap-2 group">
+            <span className="text-xl font-display font-medium tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-neutral-400">
+              Virol.io
+            </span>
+          </Link>
+
+          <div className="hidden md:flex items-center gap-8 text-xs font-medium text-neutral-400">
+            <Link href="#features" className="hover:text-white transition-colors">Features</Link>
+            <Link href="#integrations" className="hover:text-white transition-colors">Platforms</Link>
+            <Link href="#pricing" className="hover:text-white transition-colors">Pricing</Link>
+            <Link href="#community" className="hover:text-white transition-colors">Community</Link>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <Link href="/login" className="text-xs font-medium text-neutral-400 hover:text-white transition-colors hidden sm:block">
+              Log in
+            </Link>
+            <Link href="/login" className="relative border-gradient bg-transparent hover:bg-white/10 transition-colors text-xs font-medium text-white rounded-full px-4 py-1.5 border border-white/20">
+              Start Free Trial
+            </Link>
           </div>
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="relative pt-32 pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500/10 border border-orange-500/20 mb-6"
-              >
-                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-orange-400 text-sm font-medium">Trusted by top growth teams</span>
-              </motion.div>
+      {/* Hero Section */}
+      <section className="overflow-hidden pt-32 pb-20 relative">
+        <div className="-translate-x-1/2 blur-[100px] pointer-events-none -z-10 bg-green-900/20 w-[1000px] h-[400px] rounded-full absolute top-0 left-1/2"></div>
 
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6">
-                <span className="text-white">Grow.</span>
-                <br />
-                <span className="gradient-text-fire">Scale.</span>
-                <br />
-                <span className="text-white">Market.</span>
-                <br />
-                <span className="text-2xl md:text-3xl text-gray-500 font-normal">All in One AI Dashboard.</span>
-              </h1>
-              
-              <p className="text-xl text-gray-400 mb-8 max-w-lg">
-                The complete AI-powered growth suite. Create content, automate distribution, 
-                and scale your brand—without the bloat of ten different tools.
-              </p>
-
-              <div className="flex flex-wrap gap-4">
-                <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10">
-                  <TrendingUp className="w-4 h-4 text-green-400" />
-                  <span className="text-gray-300 text-sm">AI Content</span>
-                </div>
-                <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10">
-                  <Zap className="w-4 h-4 text-orange-400" />
-                  <span className="text-gray-300 text-sm">Auto-Distribution</span>
-                </div>
-                <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10">
-                  <Users className="w-4 h-4 text-blue-400" />
-                  <span className="text-gray-300 text-sm">Unified Analytics</span>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Right Content - Waitlist Form */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              id="waitlist"
-            >
-              <div className="relative">
-                <div className="absolute -inset-4 bg-gradient-to-r from-orange-500/30 to-amber-500/30 rounded-3xl blur-2xl opacity-50" />
-                <div className="relative bg-[#12121a]/90 backdrop-blur-xl rounded-2xl p-8 border border-orange-500/20">
-                  <WaitlistForm />
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Growth Engine Section - Fixed Viral Loop */}
-      <section id="growth" className="py-24 px-4 sm:px-6 lg:px-8 bg-[#0a0a0a]">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
+        <div className="sm:px-6 lg:px-8 flex flex-col z-10 text-center max-w-7xl mx-auto px-6 relative items-center">
+          {/* Badge */}
+          <motion.div 
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="inline-flex mb-6 items-center"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Your <span className="gradient-text-fire">Growth Engine</span>
-            </h2>
-            <p className="text-xl text-gray-400">
-              Create once. Distribute everywhere. Scale infinitely.
-            </p>
-          </motion.div>
-
-          {/* Fixed Viral Loop Diagram */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="relative"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-orange-500/10 to-amber-500/10 rounded-3xl blur-3xl" />
-            <div className="relative bg-[#12121a] rounded-3xl p-8 md:p-12 border border-gray-800">
-              {/* Steps Grid */}
-              <div className="grid md:grid-cols-3 gap-8 relative">
-                {/* Step 1 */}
-                <div className="text-center relative">
-                  <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mb-4 shadow-lg shadow-blue-500/20">
-                    <Sparkles className="w-10 h-10 text-white" />
-                  </div>
-                  <div className="text-sm text-blue-400 font-semibold mb-2">STEP 1</div>
-                  <h3 className="text-xl font-bold text-white mb-2">AI Creates</h3>
-                  <p className="text-gray-400 text-sm">Generate viral-ready content, videos, and campaigns tailored to your brand voice</p>
-                  
-                  {/* Arrow to next */}
-                  <div className="hidden md:block absolute top-10 -right-4 w-8">
-                    <ArrowRight className="w-8 h-8 text-gray-600" />
-                  </div>
-                </div>
-
-                {/* Step 2 */}
-                <div className="text-center relative">
-                  <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mb-4 shadow-lg shadow-purple-500/20">
-                    <Rocket className="w-10 h-10 text-white" />
-                  </div>
-                  <div className="text-sm text-purple-400 font-semibold mb-2">STEP 2</div>
-                  <h3 className="text-xl font-bold text-white mb-2">Auto-Scale</h3>
-                  <p className="text-gray-400 text-sm">Deploy across all channels at optimal times. Never miss a viral moment.</p>
-                  
-                  {/* Arrow to next */}
-                  <div className="hidden md:block absolute top-10 -right-4 w-8">
-                    <ArrowRight className="w-8 h-8 text-gray-600" />
-                  </div>
-                </div>
-
-                {/* Step 3 */}
-                <div className="text-center">
-                  <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center mb-4 shadow-lg shadow-orange-500/20">
-                    <TrendingUp className="w-10 h-10 text-white" />
-                  </div>
-                  <div className="text-sm text-orange-400 font-semibold mb-2">STEP 3</div>
-                  <h3 className="text-xl font-bold text-white mb-2">Optimize & Repeat</h3>
-                  <p className="text-gray-400 text-sm">AI learns from performance data. Every cycle improves results.</p>
-                </div>
-              </div>
-
-              {/* Bottom Loop Indicator */}
-              <div className="mt-12 pt-8 border-t border-gray-800">
-                <div className="flex items-center justify-center gap-4">
-                  <div className="flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30">
-                    <Target className="w-5 h-5 text-green-400" />
-                    <span className="text-green-400 font-semibold">Continuous Growth Loop</span>
-                  </div>
-                </div>
-                <p className="text-center text-gray-500 mt-4 text-sm">
-                  More content → More data → Better AI → More growth
-                </p>
-              </div>
+            <div className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur-sm border-green-500/20 bg-green-500/10 text-green-300">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-green-400"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+              </span>
+              New: AI Video Reel Generator
             </div>
           </motion.div>
+
+          {/* Title */}
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="sm:text-6xl lg:text-7xl leading-[1.1] text-5xl font-medium text-white tracking-tighter mb-6"
+          >
+            Where content becomes <br className="hidden sm:block" /> 
+            <span className="text-green-300">a viral engine.</span>
+          </motion.h1>
+
+          {/* Description */}
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="sm:text-lg leading-relaxed text-base text-neutral-400 max-w-2xl mt-4 mx-auto"
+          >
+            The all-in-one AI marketing tool that builds self-sustaining growth loops. Generate video, text, and SEO content across all platforms. Replace your marketing agency today.
+          </motion.p>
+
+          {/* Buttons */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 1.0 }}
+            className="flex flex-col sm:flex-row gap-6 mt-10 items-center justify-center"
+          >
+            <Link href="/login" className="group overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 rounded-full relative shadow-2xl block">
+              <div className="relative z-10 flex gap-3 p-1 pr-6 items-center bg-gradient-to-r from-green-500 to-green-600 rounded-full">
+                <div className="w-10 h-10 rounded-full flex items-center justify-center bg-white/10 border border-white/20 group-hover:text-white transition-all duration-300 shadow-inner text-white">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                    <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+                  </svg>
+                </div>
+                <span className="text-sm font-medium tracking-tight text-white transition-colors">
+                  Start Free Trial
+                </span>
+              </div>
+            </Link>
+
+            <Link href="#features" className="group relative inline-flex items-center justify-center overflow-hidden rounded-full p-[1px] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+              <span className="absolute inset-[-100%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,transparent_75%,#ffffff_100%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+              <span className="absolute inset-0 rounded-full bg-white/10 transition-opacity duration-300 group-hover:opacity-0"></span>
+              <span className="relative flex h-full w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-neutral-900 to-black px-5 py-2.5 text-sm font-medium text-neutral-400 transition-colors duration-300 group-hover:text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+                See How It Works
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+            </Link>
+          </motion.div>
         </div>
       </section>
 
-      {/* Video Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative"
-          >
-            <div className="absolute -inset-4 bg-gradient-to-r from-orange-500/20 to-amber-500/20 rounded-3xl blur-2xl opacity-30" />
-            <div className="relative bg-[#12121a] rounded-2xl overflow-hidden border border-gray-800">
-              <div className="flex items-center gap-2 px-4 py-3 bg-[#1a1a1a] border-b border-gray-800">
-                <div className="flex gap-2">
-                  <div className="w-3 h-3 rounded-full bg-red-500" />
-                  <div className="w-3 h-3 rounded-full bg-amber-500" />
-                  <div className="w-3 h-3 rounded-full bg-green-500" />
-                </div>
-                <div className="flex-1 mx-4 text-center">
-                  <span className="text-gray-600 text-sm">app.virol.io/dashboard</span>
-                </div>
-              </div>
-              
-              <div className="aspect-video bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a] flex items-center justify-center relative overflow-hidden">
-                <div className="absolute inset-0">
-                  <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl" />
-                  <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl" />
-                </div>
-                
-                <motion.button
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="relative z-10 w-20 h-20 rounded-full bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-2xl shadow-orange-500/30"
-                >
-                  <Play className="w-8 h-8 text-white ml-1" fill="white" />
-                </motion.button>
-              </div>
+      {/* Integrations Section */}
+      <section className="bg-neutral-900/50 border-white/5 border-t py-24" id="integrations">
+        <div className="sm:px-6 lg:px-8 max-w-7xl mx-auto px-4">
+          <div className="text-center">
+            <span className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs ring-1 uppercase tracking-tight font-medium bg-green-400/10 text-green-300 ring-green-300/20">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              Ecosystem
+            </span>
+            <h2 className="sm:text-5xl text-4xl font-medium text-white tracking-tight mt-6 mb-4">
+              Deploy everywhere <span className="text-green-300">instantly.</span>
+            </h2>
+            <p className="text-base text-neutral-400 max-w-2xl mt-3 mx-auto">
+              Connect Virol.io directly to your social platforms. Publish videos to YouTube, reels to Instagram, and threads to X—all synchronized to maximize reach.
+            </p>
+          </div>
+
+          <div className="max-w-4xl mt-16 mx-auto relative">
+            <div className="flex items-center justify-center gap-6 sm:gap-10 opacity-70">
+              {/* Platform Icons */}
+              {['X', 'Instagram', 'YouTube', 'LinkedIn', 'TikTok'].map((platform) => (
+                <span key={platform} className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 ring-1 ring-white/10 hover:bg-white/10 transition-colors">
+                  <span className="text-white text-xs font-medium">{platform[0]}</span>
+                </span>
+              ))}
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section id="features" className="py-24 px-4 sm:px-6 lg:px-8 bg-[#0a0a0a]">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              One Dashboard. <span className="gradient-text-fire">Infinite Scale.</span>
-            </h2>
-            <p className="text-xl text-gray-400">
-              Everything you need to grow—unified in one powerful platform.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { title: 'AI Content Studio', desc: 'Generate blogs, videos, ads, and social posts that convert', icon: '✍️' },
-              { title: 'Smart Distribution', desc: 'Auto-post to all platforms at peak engagement times', icon: '🚀' },
-              { title: 'Video Engine', desc: 'Clip, edit, and optimize video content automatically', icon: '🎬' },
-              { title: 'Growth Analytics', desc: 'Track ROI across all channels in real-time', icon: '📊' },
-              { title: 'Audience Intelligence', desc: 'AI learns what your audience loves', icon: '🎯' },
-              { title: 'Campaign Manager', desc: 'Run ads across Meta, Google, and more from one place', icon: '💰' },
-            ].map((feature, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="group p-8 rounded-2xl bg-[#12121a] border border-gray-800 hover:border-orange-500/30 transition-all hover:bg-[#1a1a1a]"
-              >
-                <div className="text-5xl mb-4">{feature.icon}</div>
-                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-orange-400 transition-colors">
-                  {feature.title}
-                </h3>
-                <p className="text-gray-400">{feature.desc}</p>
-              </motion.div>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* Results Section */}
-      <section id="results" className="py-24 px-4 sm:px-6 lg:px-8 bg-[#0a0a0a]">
-        <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Real Teams. <span className="gradient-text-fire">Real Results.</span>
-            </h2>
-          </motion.div>
+      {/* Features Section */}
+      <section className="max-w-7xl mx-auto py-24 px-6" id="features">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl sm:text-5xl font-medium tracking-tight text-white mb-4">
+            The Viral Growth Arsenal
+          </h2>
+          <p className="text-neutral-400 max-w-xl mx-auto">
+            Everything you need to build a self-sustaining user acquisition loop.
+          </p>
+        </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { name: 'Sarah Chen', handle: '@sarahbuilds', growth: '+1.2M', metric: 'Monthly Reach', quote: 'VIROL replaced our entire content team. Best investment we made.' },
-              { name: 'Marcus Johnson', handle: '@mjmedia', growth: '340%', metric: 'Engagement Rate', quote: 'Our content output increased 10x with the same team size.' },
-              { name: 'Elena Rodriguez', handle: '@elenatech', growth: '$2.4M', metric: 'Revenue Growth', quote: 'The ROI is insane. Paid for itself in the first month.' },
-            ].map((testimonial, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.2 }}
-                className="p-6 rounded-2xl bg-[#12121a] border border-gray-800"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-amber-500" />
-                  <div>
-                    <p className="text-white font-semibold">{testimonial.name}</p>
-                    <p className="text-gray-500 text-sm">{testimonial.handle}</p>
-                  </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[
+            { title: 'Short-form Video AI', desc: 'Generate high-retention TikToks, Reels, and Shorts from simple text prompts.', img: 'video' },
+            { title: 'Viral Thread Generator', desc: 'Craft engaging X threads and LinkedIn posts designed to maximize algorithmic reach.', img: 'social' },
+            { title: 'SEO Content Engine', desc: 'Produce rank-ready blog posts and YouTube descriptions with automated keyword optimization.', img: 'seo' },
+          ].map((feature, i) => (
+            <div key={i} className="group border border-white/10 relative rounded-2xl bg-neutral-900/40 p-6 hover:bg-neutral-900/60 transition-colors">
+              <div className="relative h-48 rounded-xl overflow-hidden mb-4 bg-neutral-800">
+                <div className="absolute inset-0 bg-gradient-to-br from-green-500/20 to-teal-500/20"></div>
+                <div className="absolute top-3 left-3 bg-black/50 backdrop-blur text-[10px] font-medium px-2 py-1 rounded border border-white/10 uppercase tracking-widest text-white">
+                  {feature.img}
                 </div>
-                <p className="text-gray-300 mb-4">"{testimonial.quote}"</p>
-                <div className="flex items-center justify-between">
-                  <span className="text-green-400 font-bold">{testimonial.growth}</span>
-                  <span className="text-gray-500 text-sm">{testimonial.metric}</span>
+              </div>
+              <h3 className="text-xl font-medium text-white mb-2">{feature.title}</h3>
+              <p className="text-sm text-neutral-400 mb-4">{feature.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section id="pricing" className="py-24 max-w-7xl mx-auto px-6 border-t border-white/5 bg-neutral-900/10">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl sm:text-5xl font-medium tracking-tight text-white mb-4">
+            Simple, transparent pricing.
+          </h2>
+          <p className="text-neutral-400 max-w-xl mx-auto">
+            Scale your content engine without scaling your headcount.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto items-center">
+          {[
+            { name: 'Bronze', price: '$29', features: ['50 AI Generation Credits', '2 Social Profiles Linked', 'Basic Text Generation', 'Standard Support'] },
+            { name: 'Silver', price: '$79', features: ['200 AI Generation Credits', '5 Social Profiles Linked', 'AI Video Reel Generation', 'Advanced Viral Analytics', 'Priority Support'], popular: true },
+            { name: 'Professional', price: '$199', features: ['Unlimited AI Credits', 'Unlimited Profiles', 'Custom Generation Workflows', 'Developer API Access', 'Dedicated Success Manager'] },
+          ].map((plan, i) => (
+            <div key={i} className={`rounded-3xl border ${plan.popular ? 'border-green-500/30 bg-neutral-900/80 shadow-2xl shadow-green-900/20' : 'border-white/10 bg-neutral-900/40'} p-8 backdrop-blur-sm relative`}>
+              {plan.popular && (
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                  <span className="bg-green-500 text-black text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Most Popular</span>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              )}
+              <h3 className="text-lg font-medium text-white mb-2">{plan.name}</h3>
+              <div className="mb-6">
+                <span className="text-4xl font-medium text-white">{plan.price}</span><span className="text-neutral-500 text-sm">/mo</span>
+              </div>
+              <Link href="/login" className={`block w-full py-2.5 px-4 text-center rounded-full text-sm font-medium transition-colors mb-8 ${plan.popular ? 'bg-green-500 hover:bg-green-400 text-black shadow-[0_0_15px_rgba(34,197,94,0.3)]' : 'bg-white/5 hover:bg-white/10 border border-white/10 text-white'}`}>
+                {plan.popular ? 'Start Free Trial' : 'Get Started'}
+              </Link>
+              <ul className="space-y-4 text-sm text-neutral-300">
+                {plan.features.map((feature, j) => (
+                  <li key={j} className="flex items-center gap-3">
+                    <svg className="text-green-400" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* FAQ */}
-      <FAQSection />
+      {/* Footer */}
+      <section className="sm:px-6 lg:px-8 md:py-20 w-full max-w-7xl border-white/5 border-t mx-auto py-14 px-4">
+        <div className="relative pt-20">
+          <div className="flex items-center justify-center">
+            <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-wide border rounded-full px-3 py-1 text-neutral-300/80 bg-white/5 border-white/10">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-green-300"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              Start Your Viral Engine
+            </span>
+          </div>
 
-      {/* Final CTA */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">
-              Ready to <span className="gradient-text-fire">Scale?</span>
+          <div className="text-center max-w-3xl mt-6 mx-auto">
+            <h2 className="md:text-6xl text-4xl font-medium text-white tracking-tight">
+              Ready to automate
             </h2>
-            <p className="text-xl text-gray-400 mb-4">
-              Join 47,293 brands growing with VIROL.
+            <h2 className="text-4xl md:text-6xl font-medium tracking-tight text-white mt-1">
+              your <span className="bg-clip-text italic font-serif bg-gradient-to-r from-white text-transparent via-green-300 to-teal-300">growth?</span>
+            </h2>
+            <p className="mt-4 text-base md:text-lg text-neutral-400">
+              Join leading brands generating massive user acquisition through AI-driven content loops.
             </p>
-            <p className="text-lg text-orange-400 mb-8">
-              Limited spots available. Price increases soon.
-            </p>
-            <a href="#waitlist">
-              <GlowButton size="lg">
-                <Flame className="w-5 h-5 mr-2" />
-                Start Scaling Now
-              </GlowButton>
-            </a>
-          </motion.div>
-        </div>
-      </section>
 
-      {/* Social Footer */}
-      <footer className="py-8 px-4 border-t border-gray-800">
-        <div className="max-w-7xl mx-auto flex flex-col items-center gap-4">
-          <div className="flex items-center gap-6">
-            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-[#1a1a1a] border border-gray-800 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500/30 transition-all">
-              <Youtube className="w-5 h-5" />
-            </a>
-            <a href="https://x.com" target="_blank" rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-[#1a1a1a] border border-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:border-white/30 transition-all">
-              <XIcon className="w-5 h-5" />
-            </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-[#1a1a1a] border border-gray-800 flex items-center justify-center text-gray-400 hover:text-pink-500 hover:border-pink-500/30 transition-all">
-              <Instagram className="w-5 h-5" />
-            </a>
+            <div className="relative inline-block group mt-8">
+              <Link href="/login" className="z-10 overflow-hidden transition-all duration-300 ease-out hover:scale-105 active:scale-95 text-white bg-[#0A0A0A] border-white/20 border rounded-xl px-8 py-3 relative hover:shadow-[0_0_30px_rgba(34,197,94,0.3)] shadow-[0_0_20px_rgba(34,197,94,0.15)] flex items-center">
+                <span className="relative z-10 inline-flex items-center gap-2 font-medium">
+                  Start Free Trial
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 ease-out group-hover:translate-x-1"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </span>
+              </Link>
+            </div>
           </div>
-          <p className="text-gray-600 text-sm">© 2026 VIROL. All rights reserved.</p>
         </div>
-      </footer>
-    </main>
+
+        <footer className="pt-10 mt-16 border-t border-white/10">
+          <div className="flex gap-4 flex-wrap items-center justify-between">
+            <Link href="/" className="inline-flex items-center gap-2">
+              <span className="text-xl font-display font-medium tracking-tight text-white">Virol.io</span>
+            </Link>
+            <div className="flex items-center gap-4 text-neutral-400">
+              <span className="hover:text-white transition-colors cursor-pointer">LinkedIn</span>
+              <span className="hover:text-white transition-colors cursor-pointer">X</span>
+              <span className="hover:text-white transition-colors cursor-pointer">Instagram</span>
+            </div>
+          </div>
+          <div className="mt-8 flex items-center justify-between text-xs text-neutral-500 flex-wrap gap-4">
+            <span>© 2025 Virol.io. All rights reserved.</span>
+            <span>The AI Marketing Engine.</span>
+          </div>
+        </footer>
+      </section>
+    </div>
   )
 }

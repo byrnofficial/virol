@@ -1,12 +1,28 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ 
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["300", "400", "500", "600", "700"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  weight: ["400"],
+  style: ["normal", "italic"],
+});
 
 export const metadata: Metadata = {
-  title: "VIROL - The Content Viral Machine",
-  description: "VIROL creates, optimizes, and distributes your content across all platforms. Every post becomes a viral loop. 47,293 creators already going viral.",
+  title: "Virol.io - AI Viral Marketing Loop",
+  description: "The all-in-one AI marketing tool that builds self-sustaining growth loops. Generate video, text, and SEO content across all platforms.",
   keywords: ["viral", "content", "AI", "marketing", "growth", "social media", "automation"],
 };
 
@@ -16,8 +32,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className="dark scroll-smooth">
+      <body className={`${inter.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} font-sans antialiased`}>
+        {children}
+      </body>
     </html>
   );
 }

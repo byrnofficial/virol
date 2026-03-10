@@ -6,49 +6,42 @@ import {
   Users, 
   TrendingUp, 
   DollarSign,
-  BarChart3,
-  PieChart,
-  Activity
+  Zap,
+  Plus
 } from 'lucide-react'
+import Link from 'next/link'
 import { Sidebar } from '@/components/dashboard/Sidebar'
-import { Header } from '@/components/dashboard/Header'
-import { StatCard } from '@/components/dashboard/StatCard'
-import { ActivityFeed } from '@/components/dashboard/ActivityFeed'
-import { QuickActions } from '@/components/dashboard/QuickActions'
 
 const stats = [
   {
     title: 'Total Views',
     value: '2.4M',
-    change: 23.5,
-    changeLabel: 'vs last month',
+    change: '+23.5%',
     icon: Video,
-    color: 'cyan' as const,
   },
   {
     title: 'New Followers',
     value: '12.8K',
-    change: 15.2,
-    changeLabel: 'vs last month',
+    change: '+15.2%',
     icon: Users,
-    color: 'purple' as const,
   },
   {
     title: 'Engagement Rate',
     value: '8.4%',
-    change: 4.1,
-    changeLabel: 'vs last month',
+    change: '+4.1%',
     icon: TrendingUp,
-    color: 'green' as const,
   },
   {
-    title: 'Revenue Generated',
-    value: '$48.2K',
-    change: 32.8,
-    changeLabel: 'vs last month',
-    icon: DollarSign,
-    color: 'pink' as const,
+    title: 'Credits',
+    value: '1,250',
+    change: 'Available',
+    icon: Zap,
   },
+]
+
+const quickActions = [
+  { name: 'Create Short', href: '/app/shorts/create', icon: Plus, color: 'bg-green-500' },
+  { name: 'X Automation', href: '/app/x-automation', icon: Zap, color: 'bg-teal-500' },
 ]
 
 export default function DashboardPage() {
@@ -56,8 +49,17 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-[#050505]">
       <Sidebar />
       
-      <div className="ml-[260px] min-h-screen">
-        <Header />
+      <div className="ml-16 min-h-screen transition-all duration-300">
+        {/* Header */}
+        <header className="h-16 border-b border-white/10 flex items-center justify-between px-6 bg-[#050505]/80 backdrop-blur-md sticky top-0 z-40">
+          <h1 className="text-lg font-medium text-white">Dashboard</h1>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/20">
+              <Zap className="w-4 h-4 text-green-400" />
+              <span className="text-sm text-green-400 font-medium">1,250 credits</span>
+            </div>
+          </div>
+        </header>
         
         <main className="p-6">
           {/* Welcome */}
@@ -66,111 +68,74 @@ export default function DashboardPage() {
             animate={{ opacity: 1, y: 0 }}
             className="mb-8"
           >
-            <h1 className="text-3xl font-bold text-white mb-2">
-              Welcome back, <span className="gradient-text">Alex</span>
+            <h1 className="text-3xl font-medium text-white mb-2">
+              Welcome back, <span className="text-green-400">Alex</span>
             </h1>
-            <p className="text-gray-400">
-              Here's what's happening with your marketing campaigns today.
+            <p className="text-neutral-400">
+              Here's what's happening with your content today.
             </p>
           </motion.div>
 
           {/* Quick Actions */}
           <div className="mb-8">
-            <h2 className="text-lg font-semibold text-white mb-4">Quick Actions</h2>
-            <QuickActions />
+            <h2 className="text-sm font-medium text-neutral-400 uppercase tracking-wider mb-4">Quick Actions</h2>
+            <div className="flex gap-4">
+              {quickActions.map((action) => (
+                <Link key={action.name} href={action.href}>
+                  <motion.div
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className={`flex items-center gap-3 px-5 py-3 rounded-xl ${action.color} text-white font-medium shadow-lg shadow-green-500/20`}
+                  >
+                    <action.icon className="w-5 h-5" />
+                    {action.name}
+                  </motion.div>
+                </Link>
+              ))}
+            </div>
           </div>
 
           {/* Stats Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             {stats.map((stat, index) => (
-              <StatCard key={stat.title} {...stat} delay={index * 0.1} />
+              <motion.div
+                key={stat.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className="bg-neutral-900/40 border border-white/10 rounded-2xl p-6 hover:bg-neutral-900/60 transition-colors"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
+                    <stat.icon className="w-5 h-5 text-green-400" />
+                  </div>
+                  <span className="text-xs text-green-400 font-medium">{stat.change}</span>
+                </div>
+                <p className="text-2xl font-medium text-white mb-1">{stat.value}</p>
+                <p className="text-sm text-neutral-400">{stat.title}</p>
+              </motion.div>
             ))}
           </div>
 
-          {/* Main Content Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Analytics Chart Placeholder */}
-            <div className="lg:col-span-2 space-y-6">
-              <div className="bg-[#12121a]/80 backdrop-blur-xl rounded-xl border border-cyan-500/10 p-6">
-                <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-lg font-semibold text-white">Performance Overview</h3>
-                  <div className="flex items-center gap-2">
-                    <button className="px-3 py-1.5 text-sm text-cyan-400 bg-cyan-500/10 rounded-lg border border-cyan-500/20">
-                      7 Days
-                    </button>
-                    <button className="px-3 py-1.5 text-sm text-gray-400 hover:text-white transition-colors">
-                      30 Days
-                    </button>
-                    <button className="px-3 py-1.5 text-sm text-gray-400 hover:text-white transition-colors">
-                      90 Days
-                    </button>
+          {/* Recent Activity */}
+          <div className="bg-neutral-900/40 border border-white/10 rounded-2xl p-6">
+            <h2 className="text-lg font-medium text-white mb-4">Recent Activity</h2>
+            <div className="space-y-4">
+              {[
+                { action: 'Generated YouTube Short', time: '2 hours ago', status: 'Published' },
+                { action: 'Created X Thread', time: '4 hours ago', status: 'Scheduled' },
+                { action: 'Generated Thumbnail', time: '6 hours ago', status: 'Completed' },
+              ].map((item, i) => (
+                <div key={i} className="flex items-center justify-between py-3 border-b border-white/5 last:border-0">
+                  <div>
+                    <p className="text-white font-medium">{item.action}</p>
+                    <p className="text-sm text-neutral-400">{item.time}</p>
                   </div>
+                  <span className="px-3 py-1 rounded-full text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20">
+                    {item.status}
+                  </span>
                 </div>
-                
-                {/* Chart Placeholder */}
-                <div className="h-64 flex items-end justify-between gap-2">
-                  {[65, 45, 80, 55, 90, 70, 85, 60, 75, 95, 50, 88].map((height, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ height: 0 }}
-                      animate={{ height: `${height}%` }}
-                      transition={{ delay: i * 0.05, duration: 0.5 }}
-                      className="flex-1 bg-gradient-to-t from-cyan-500/50 to-cyan-400/20 rounded-t-lg hover:from-cyan-400 hover:to-cyan-300/30 transition-all cursor-pointer group relative"
-                    >
-                      <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-[#0a0a0f] px-2 py-1 rounded text-xs text-white border border-cyan-500/20">
-                        {height}%
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-                
-                <div className="flex justify-between mt-4 text-xs text-gray-500">
-                  <span>Mon</span>
-                  <span>Tue</span>
-                  <span>Wed</span>
-                  <span>Thu</span>
-                  <span>Fri</span>
-                  <span>Sat</span>
-                  <span>Sun</span>
-                  <span>Mon</span>
-                  <span>Tue</span>
-                  <span>Wed</span>
-                  <span>Thu</span>
-                  <span>Fri</span>
-                </div>
-              </div>
-
-              {/* Platform Breakdown */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {[
-                  { platform: 'X/Twitter', value: '45%', color: 'bg-cyan-500', icon: Activity },
-                  { platform: 'YouTube', value: '32%', color: 'bg-red-500', icon: BarChart3 },
-                  { platform: 'Email', value: '23%', color: 'bg-purple-500', icon: PieChart },
-                ].map((item) => (
-                  <div key={item.platform} className="bg-[#12121a]/80 backdrop-blur-xl rounded-xl border border-cyan-500/10 p-4">
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className={`w-8 h-8 rounded-lg ${item.color}/20 flex items-center justify-center`}>
-                        <item.icon className={`w-4 h-4 ${item.color.replace('bg-', 'text-')}`} />
-                      </div>
-                      <span className="text-sm font-medium text-white">{item.platform}</span>
-                    </div>
-                    <div className="text-2xl font-bold text-white mb-2">{item.value}</div>
-                    <div className="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: item.value }}
-                        transition={{ duration: 1, delay: 0.5 }}
-                        className={`h-full ${item.color} rounded-full`}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Activity Feed */}
-            <div>
-              <ActivityFeed />
+              ))}
             </div>
           </div>
         </main>
