@@ -1,120 +1,122 @@
-// Kie.ai API Integration
-// API Key: sk-proj-qwerty-123456789
-// Base URL: https://api.kie.ai/v1
-
-export interface KieVideoGenerationParams {
-  prompt: string;
-  model: 'nanobanana' | 'sora' | 'seedance';
-  width?: number;
-  height?: number;
-  duration?: number;
-  negativePrompt?: string;
-}
-
-export interface KieVideoResponse {
-  id: string;
-  status: 'pending' | 'processing' | 'completed' | 'failed';
-  url?: string;
-  thumbnail?: string;
-  error?: string;
-}
-
-const KIE_API_KEY = process.env.KIE_API_KEY || 'sk-proj-qwerty-123456789';
-const KIE_BASE_URL = 'https://api.kie.ai/v1';
-
 /**
- * Generate a video using Kie.ai
+ * Kie.ai API Integration
+ * Used for AI video generation
  */
-export async function generateVideo(params: KieVideoGenerationParams): Promise<KieVideoResponse> {
+
+const KIE_AI_API_KEY = process.env.KIE_AI_API_KEY
+const KIE_AI_API_URL = 'https://api.kie.ai/v1'
+
+export type KieAIModel = 'nano-banana' | 'sora' | 'seedance'
+
+export interface VideoGenerationRequest {
+  prompt: string
+  model?: KieAIModel
+  duration?: number
+  width?: number
+  height?: number
+  negative_prompt?: string
+}
+
+export interface VideoGenerationResponse {
+  id: string
+  status: 'pending' | 'processing' | 'completed' | 'failed'
+  video_url?: string
+  thumbnail_url?: string
+  progress?: number
+  error?: string
+}
+
+export async function generateVideo(
+  request: VideoGenerationRequest
+): Promise<VideoGenerationResponse> {
+  if (!KIE_AI_API_KEY) {
+    throw new Error('KIE_AI_API_KEY is not configured')
+  }
+
   try {
-    const response = await fetch(`${KIE_BASE_URL}/video/generate`, {
+    const response = await fetch(`${KIE_AI_API_URL}/videos/generations`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${KIE_API_KEY}`,
+        'Authorization': `Bearer ${KIE_AI_API_KEY}`,
       },
       body: JSON.stringify({
-        prompt: params.prompt,
-        model: params.model,
-        width: params.width || 1080,
-        height: params.height || 1920, // Vertical for shorts
-        duration: params.duration || 15,
-        negative_prompt: params.negativePrompt || 'blurry, low quality, distorted',
+        prompt: request.prompt,
+        model: request.model || 'nano-banana',
+        duration: request.duration || 5,
+        width: request.width || 1080,
+        height: request.height || 1920,
+        negative_prompt: request.negative_prompt || '',
       }),
-    });
+    })
 
     if (!response.ok) {
-      const error = await response.json();
-      throw new Error(error.message || 'Failed to generate video');
+      const error = await response.text()
+      throw new Error(`Kie.ai API error: ${error}`)
     }
 
-    const data = await response.json();
-    return {
-      id: data.id,
-      status: data.status,
-      url: data.url,
-      thumbnail: data.thumbnail,
-    };
+    return await response.json()
   } catch (error) {
-    console.error('Kie.ai video generation error:', error);
-    throw error;
+    console.error('Kie.ai API error:', error)
+    throw error
   }
 }
 
-/**
- * Check the status of a video generation job
- */
-export async function checkVideoStatus(jobId: string): Promise<KieVideoResponse> {
+export async function getVideoStatus(videoId: string): Promise<VideoGenerationResponse> {
+  if (!KIE_AI_API_KEY) {
+    throw new Error('KIE_AI_API_KEY is not configured')
+  }
+
   try {
-    const response = await fetch(`${KIE_BASE_URL}/video/status/${jobId}`, {
+    const response = await fetch(`${KIE_AI_API_URL}/videos/generations/${videoId}`, {
+      method: 'GET',
       headers: {
-        'Authorization': `Bearer ${KIE_API_KEY}`,
+        'Authorization': `Bearer ${KIE_AI_API_KEY}`,
       },
-    });
+    })
 
     if (!response.ok) {
-      const error = await response.json();
-      throw new Error(error.message || 'Failed to check status');
+      const error = await response.text()
+      throw new Error(`Kie.ai API error: ${error}`)
     }
 
-    const data = await response.json();
-    return {
-      id: data.id,
-      status: data.status,
-      url: data.url,
-      thumbnail: data.thumbnail,
-    };
+    return await response.json()
   } catch (error) {
-    console.error('Kie.ai status check error:', error);
-    throw error;
+    console.error('Kie.ai API error:', error)
+    throw error
   }
 }
 
-/**
- * Get available models from Kie.ai
- */
-export async function getAvailableModels() {
-  return [
-    {
-      id: 'nanobanana',
-      name: 'Nano Banana',
-      description: 'Fastest generation, good quality for quick iterations',
-      speed: '~30 seconds',
-      recommended: true,
-    },
-    {
-      id: 'sora',
-      name: 'Sora',
-      description: 'High quality, best for cinematic shots and complex scenes',
-      speed: '2-3 minutes',
-      recommended: false,
-    },
-    {
-      id: 'seedance',
-      name: 'Seedance',
-      description: 'Best motion quality, smooth transitions and movements',
-      speed: '1-2 minutes',
-      recommended: false,
-    },
-  ];
+export async function generateViralShort(
+  topic: string,
+  model: KieAIModel = 'nano-banana'
+): Promise<VideoGenerationResponse> {
+  const prompt = `Create a viral short video about ${topic}. High energy, engaging, optimized for social media. Vertical format 9:16. Eye-catching visuals with smooth transitions.`
+  
+  return generateVideo({
+    prompt,
+    model,
+    duration: 5,
+    width: 1080,
+    height: 1920,
+    negative_prompt: 'blurry, low quality, text, watermark, logo',
+  })
 }
+
+export const KIE_AI_MODELS: { id: KieAIModel; name: string; description: string }[] = [
+  {
+    id: 'nano-banana',
+    name: 'Nano Banana',
+    description: 'Fast, efficient model for quick video generation',
+  },
+  {
+    id: 'sora',
+    name: 'Sora',
+    description: 'High-quality video generation with realistic motion',
+  },
+  {
+    id: 'seedance',
+    name: 'Seedance',
+    description: 'Specialized for dance and movement videos',
+  },
+]

@@ -5,24 +5,47 @@ export const polar = new Polar({
   server: 'production'
 })
 
-export const POLAR_PRODUCTS = {
+// Subscription Plans
+export const POLAR_SUBSCRIPTION_PRODUCTS = {
   STARTER: {
     name: 'Starter',
-    productId: process.env.POLAR_STARTER_PRODUCT_ID,
+    productId: process.env.POLAR_STARTER_PRODUCT_ID || '274776b7-3d3c-4cb1-81ba-a933255e744c',
     credits: 500,
-    price: 49
+    price: 29
   },
-  GROWTH: {
-    name: 'Growth', 
-    productId: process.env.POLAR_GROWTH_PRODUCT_ID,
-    credits: 1500,
-    price: 99
+  PROFESSIONAL: {
+    name: 'Professional', 
+    productId: process.env.POLAR_PROFESSIONAL_PRODUCT_ID || '8efd36ca-98ea-48b4-9d11-068abf11d3ef',
+    credits: 2000,
+    price: 79
   },
-  SCALE: {
-    name: 'Scale',
-    productId: process.env.POLAR_SCALE_PRODUCT_ID, 
-    credits: 5000,
+  AGENCY: {
+    name: 'Agency',
+    productId: process.env.POLAR_AGENCY_PRODUCT_ID || 'ebe437e9-a58d-409a-848a-97ccbb091745', 
+    credits: 10000,
     price: 199
+  }
+}
+
+// Credit Packages (One-time purchases)
+export const POLAR_CREDIT_PRODUCTS = {
+  CREDITS_100: {
+    name: '100 Credits',
+    productId: process.env.POLAR_CREDITS_100_PRODUCT_ID || '6c5d469f-c435-4c4f-bc44-5ac83f477963',
+    credits: 100,
+    price: 9
+  },
+  CREDITS_300: {
+    name: '300 Credits',
+    productId: process.env.POLAR_CREDITS_300_PRODUCT_ID || '10724eff-06df-4185-902b-d40dc0e4100f',
+    credits: 300,
+    price: 25
+  },
+  CREDITS_1000: {
+    name: '1000 Credits',
+    productId: process.env.POLAR_CREDITS_1000_PRODUCT_ID || 'd405477d-9c2e-4213-8193-76f79faa4507',
+    credits: 1000,
+    price: 75
   }
 }
 
@@ -50,10 +73,31 @@ export async function createCheckoutSession(productId: string, userId: string, u
 
 export async function createCreditPurchaseCheckout(userId: string, userEmail: string, packageId: string) {
   const creditPackages: Record<string, { productId: string; credits: number }> = {
-    'starter': { productId: process.env.POLAR_CREDIT_STARTER_PRODUCT_ID!, credits: 500 },
-    'pro': { productId: process.env.POLAR_CREDIT_PRO_PRODUCT_ID!, credits: 1500 },
-    'power': { productId: process.env.POLAR_CREDIT_POWER_PRODUCT_ID!, credits: 5000 },
-    'mega': { productId: process.env.POLAR_CREDIT_MEGA_PRODUCT_ID!, credits: 15000 }
+    '100': { 
+      productId: POLAR_CREDIT_PRODUCTS.CREDITS_100.productId, 
+      credits: 100 
+    },
+    '300': { 
+      productId: POLAR_CREDIT_PRODUCTS.CREDITS_300.productId, 
+      credits: 300 
+    },
+    '1000': { 
+      productId: POLAR_CREDIT_PRODUCTS.CREDITS_1000.productId, 
+      credits: 1000 
+    },
+    // Legacy mappings
+    'starter': { 
+      productId: POLAR_CREDIT_PRODUCTS.CREDITS_100.productId, 
+      credits: 100 
+    },
+    'pro': { 
+      productId: POLAR_CREDIT_PRODUCTS.CREDITS_300.productId, 
+      credits: 300 
+    },
+    'power': { 
+      productId: POLAR_CREDIT_PRODUCTS.CREDITS_1000.productId, 
+      credits: 1000 
+    }
   }
   
   const pkg = creditPackages[packageId]
@@ -74,4 +118,19 @@ export async function createCreditPurchaseCheckout(userId: string, userEmail: st
   })
   
   return checkout
+}
+
+// Get product by ID
+export function getProductById(productId: string) {
+  const allProducts = [
+    ...Object.values(POLAR_SUBSCRIPTION_PRODUCTS),
+    ...Object.values(POLAR_CREDIT_PRODUCTS)
+  ]
+  return allProducts.find(p => p.productId === productId)
+}
+
+// Get credits amount for a product
+export function getProductCredits(productId: string): number {
+  const product = getProductById(productId)
+  return product?.credits || 0
 }

@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
     // Start video generation with Kie.ai
     const videoJob = await generateVideo({
       prompt,
-      model: model as 'nanobanana' | 'sora' | 'seedance',
+      model: model as 'nano-banana' | 'sora' | 'seedance',
       width: 1080,
       height: 1920,
       duration: 15,
@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
         const audioBuffer = await generateTTS({
           text: script,
           voiceId,
-          modelId: 'eleven_multilingual_v2',
+          model: 'eleven_multilingual_v2',
         });
         
         // Upload audio to storage and get URL

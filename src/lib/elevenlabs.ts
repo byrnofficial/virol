@@ -1,226 +1,142 @@
-// Eleven Labs API Integration
-// API Key: sk_d2b25f63b6f4a7ac08a3bb5f6532c4ca4dbe04dd15a7c33b
-// Base URL: https://api.elevenlabs.io/v1
+/**
+ * Eleven Labs API Integration
+ * Used for text-to-speech generation
+ */
 
-export interface TTSParams {
-  text: string;
-  voiceId: string;
-  modelId?: string;
-  stability?: number;
-  similarityBoost?: number;
-  style?: number;
-  speakerBoost?: boolean;
-}
+const ELEVEN_LABS_API_KEY = process.env.ELEVEN_LABS_API_KEY
+const ELEVEN_LABS_API_URL = 'https://api.elevenlabs.io/v1'
 
 export interface Voice {
-  voice_id: string;
-  name: string;
-  samples: any[];
-  category: string;
-  fine_tuning: {
-    is_allowed_to_fine_tune: boolean;
-    finetuning_state: string;
-    finetuning_progress: Record<string, any>;
-    verification_attempts: any[];
-  };
-  labels: Record<string, string>;
-  description: string | null;
-  preview_url: string | null;
-  available_for_tiers: string[];
-  settings: any | null;
-  sharing: any | null;
+  voice_id: string
+  name: string
+  preview_url: string
+  category: string
+  labels: Record<string, string>
+  description?: string
 }
 
-const ELEVENLABS_API_KEY = process.env.ELEVENLABS_API_KEY || 'sk_d2b25f63b6f4a7ac08a3bb5f6532c4ca4dbe04dd15a7c33b';
-const ELEVENLABS_BASE_URL = 'https://api.elevenlabs.io/v1';
+export interface TTSRequest {
+  text: string
+  voiceId: string
+  model?: string
+  stability?: number
+  similarityBoost?: number
+}
 
-/**
- * Get all available voices from Eleven Labs
- */
 export async function getVoices(): Promise<Voice[]> {
+  if (!ELEVEN_LABS_API_KEY) {
+    throw new Error('ELEVEN_LABS_API_KEY is not configured')
+  }
+
   try {
-    const response = await fetch(`${ELEVENLABS_BASE_URL}/voices`, {
+    const response = await fetch(`${ELEVEN_LABS_API_URL}/voices`, {
+      method: 'GET',
       headers: {
-        'xi-api-key': ELEVENLABS_API_KEY,
+        'Accept': 'application/json',
+        'xi-api-key': ELEVEN_LABS_API_KEY,
       },
-    });
+    })
 
     if (!response.ok) {
-      const error = await response.json();
-      throw new Error(error.detail?.message || 'Failed to fetch voices');
+      const error = await response.text()
+      throw new Error(`Eleven Labs API error: ${error}`)
     }
 
-    const data = await response.json();
-    return data.voices;
+    const data = await response.json()
+    return data.voices || []
   } catch (error) {
-    console.error('Eleven Labs get voices error:', error);
-    // Return default voices if API fails
-    return getDefaultVoices();
+    console.error('Eleven Labs API error:', error)
+    throw error
   }
 }
 
-/**
- * Generate text-to-speech audio
- */
-export async function generateTTS(params: TTSParams): Promise<ArrayBuffer> {
+export async function generateTTS(request: TTSRequest): Promise<Buffer> {
+  if (!ELEVEN_LABS_API_KEY) {
+    throw new Error('ELEVEN_LABS_API_KEY is not configured')
+  }
+
   try {
     const response = await fetch(
-      `${ELEVENLABS_BASE_URL}/text-to-speech/${params.voiceId}?output_format=mp3_44100_128`,
+      `${ELEVEN_LABS_API_URL}/text-to-speech/${request.voiceId}`,
       {
         method: 'POST',
         headers: {
+          'Accept': 'audio/mpeg',
           'Content-Type': 'application/json',
-          'xi-api-key': ELEVENLABS_API_KEY,
+          'xi-api-key': ELEVEN_LABS_API_KEY,
         },
         body: JSON.stringify({
-          text: params.text,
-          model_id: params.modelId || 'eleven_multilingual_v2',
+          text: request.text,
+          model_id: request.model || 'eleven_monolingual_v1',
           voice_settings: {
-            stability: params.stability ?? 0.5,
-            similarity_boost: params.similarityBoost ?? 0.75,
-            style: params.style ?? 0,
-            use_speaker_boost: params.speakerBoost ?? true,
+            stability: request.stability ?? 0.5,
+            similarity_boost: request.similarityBoost ?? 0.75,
           },
         }),
       }
-    );
+    )
 
     if (!response.ok) {
-      const error = await response.json();
-      throw new Error(error.detail?.message || 'Failed to generate TTS');
+      const error = await response.text()
+      throw new Error(`Eleven Labs API error: ${error}`)
     }
 
-    return await response.arrayBuffer();
+    const arrayBuffer = await response.arrayBuffer()
+    return Buffer.from(arrayBuffer)
   } catch (error) {
-    console.error('Eleven Labs TTS error:', error);
-    throw error;
+    console.error('Eleven Labs API error:', error)
+    throw error
   }
 }
 
-/**
- * Get voice preview URL
- */
-export function getVoicePreviewUrl(voiceId: string): string {
-  return `${ELEVENLABS_BASE_URL}/voices/${voiceId}/stream`;
+export async function generateVoiceover(
+  text: string,
+  voiceId: string = '21m00Tcm4TlvDq8ikWAM' // Default voice
+): Promise<Buffer> {
+  return generateTTS({
+    text,
+    voiceId,
+    stability: 0.5,
+    similarityBoost: 0.75,
+  })
 }
 
-/**
- * Get user subscription info
- */
-export async function getUserSubscription() {
-  try {
-    const response = await fetch(`${ELEVENLABS_BASE_URL}/user/subscription`, {
-      headers: {
-        'xi-api-key': ELEVENLABS_API_KEY,
-      },
-    });
-
-    if (!response.ok) {
-      const error = await response.json();
-      throw new Error(error.detail?.message || 'Failed to fetch subscription');
-    }
-
-    return await response.json();
-  } catch (error) {
-    console.error('Eleven Labs subscription error:', error);
-    throw error;
-  }
-}
-
-/**
- * Default voices to use if API fails
- */
-function getDefaultVoices(): Voice[] {
-  return [
-    {
-      voice_id: 'XB0fDUnXU5powFXDhCwa',
-      name: 'Charlotte',
-      samples: [],
-      category: 'premade',
-      fine_tuning: {
-        is_allowed_to_fine_tune: true,
-        finetuning_state: 'fine_tuned',
-        finetuning_progress: {},
-        verification_attempts: [],
-      },
-      labels: { accent: 'american', description: 'calm', age: 'young', gender: 'female' },
-      description: 'Calm, soothing female voice',
-      preview_url: null,
-      available_for_tiers: ['free', 'starter', 'creator', 'pro', 'scale', 'business'],
-      settings: null,
-      sharing: null,
-    },
-    {
-      voice_id: 'IKne3meq5aSn9XLyUdCD',
-      name: 'Josh',
-      samples: [],
-      category: 'premade',
-      fine_tuning: {
-        is_allowed_to_fine_tune: true,
-        finetuning_state: 'fine_tuned',
-        finetuning_progress: {},
-        verification_attempts: [],
-      },
-      labels: { accent: 'american', description: 'deep', age: 'middle_aged', gender: 'male' },
-      description: 'Deep, authoritative male voice',
-      preview_url: null,
-      available_for_tiers: ['free', 'starter', 'creator', 'pro', 'scale', 'business'],
-      settings: null,
-      sharing: null,
-    },
-    {
-      voice_id: 'ZQe5CZNOzWyzPSCn5a3c',
-      name: 'Emma',
-      samples: [],
-      category: 'premade',
-      fine_tuning: {
-        is_allowed_to_fine_tune: true,
-        finetuning_state: 'fine_tuned',
-        finetuning_progress: {},
-        verification_attempts: [],
-      },
-      labels: { accent: 'british', description: 'bright', age: 'young', gender: 'female' },
-      description: 'Bright, energetic female voice',
-      preview_url: null,
-      available_for_tiers: ['free', 'starter', 'creator', 'pro', 'scale', 'business'],
-      settings: null,
-      sharing: null,
-    },
-    {
-      voice_id: 'TxGEqnHWrfWFTfGW9XjX',
-      name: 'James',
-      samples: [],
-      category: 'premade',
-      fine_tuning: {
-        is_allowed_to_fine_tune: true,
-        finetuning_state: 'fine_tuned',
-        finetuning_progress: {},
-        verification_attempts: [],
-      },
-      labels: { accent: 'british', description: 'professional', age: 'middle_aged', gender: 'male' },
-      description: 'Professional, warm male voice',
-      preview_url: null,
-      available_for_tiers: ['free', 'starter', 'creator', 'pro', 'scale', 'business'],
-      settings: null,
-      sharing: null,
-    },
-    {
-      voice_id: '21m00Tcm4TlvDq8ikWAM',
-      name: 'Rachel',
-      samples: [],
-      category: 'premade',
-      fine_tuning: {
-        is_allowed_to_fine_tune: true,
-        finetuning_state: 'fine_tuned',
-        finetuning_progress: {},
-        verification_attempts: [],
-      },
-      labels: { accent: 'american', description: 'conversational', age: 'young', gender: 'female' },
-      description: 'Conversational, friendly female',
-      preview_url: null,
-      available_for_tiers: ['free', 'starter', 'creator', 'pro', 'scale', 'business'],
-      settings: null,
-      sharing: null,
-    },
-  ];
-}
+// Predefined popular voices
+export const POPULAR_VOICES: Partial<Voice>[] = [
+  {
+    voice_id: '21m00Tcm4TlvDq8ikWAM',
+    name: 'Rachel',
+    category: 'premade',
+    description: 'Calm and professional female voice',
+  },
+  {
+    voice_id: 'AZnzlk1XvdvUeBnXmlld',
+    name: 'Domi',
+    category: 'premade',
+    description: 'Strong and energetic female voice',
+  },
+  {
+    voice_id: 'EXAVITQu4vr4xnSDxMaL',
+    name: 'Bella',
+    category: 'premade',
+    description: 'Soft and gentle female voice',
+  },
+  {
+    voice_id: 'ErXwobaYiN019PkySvjV',
+    name: 'Antoni',
+    category: 'premade',
+    description: 'Warm and engaging male voice',
+  },
+  {
+    voice_id: 'MF3mGyEYCl7XYWbV9V6O',
+    name: 'Elli',
+    category: 'premade',
+    description: 'Friendly and approachable female voice',
+  },
+  {
+    voice_id: 'TxGEqnHWrfWFTfGW9XjX',
+    name: 'Josh',
+    category: 'premade',
+    description: 'Young and dynamic male voice',
+  },
+]
