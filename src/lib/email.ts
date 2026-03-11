@@ -1,6 +1,14 @@
-import { Resend } from 'resend'
+// Conditionally import Resend only if API key is available
+let resend: any = null
 
-const resend = new Resend(process.env.RESEND_API_KEY || 're_test_key')
+if (process.env.RESEND_API_KEY) {
+  try {
+    const { Resend } = require('resend')
+    resend = new Resend(process.env.RESEND_API_KEY)
+  } catch (e) {
+    console.warn('Resend package not installed, email features disabled')
+  }
+}
 
 const FROM_EMAIL = 'VIROL <notifications@muld.xyz>'
 
